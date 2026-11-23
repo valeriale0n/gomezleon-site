@@ -76,7 +76,7 @@ function projectCard(p, o = {}) {
     <p class="project-meta"><span>${sectorLabel(p.sector)} · ${esc(p.location)}</span>${draft}</p>
     <h3>${esc(p.title)}</h3>
     ${o.compact ? "" : `<p>${esc(p.summary)}</p>`}
-    <p class="role">${esc(p.role)}</p>
+    ${p.role ? `<p class="role">${esc(p.role)}</p>` : ""}
   </a>
 </article>`;
 }
@@ -265,8 +265,8 @@ function projectPage(p, i, list) {
       <p class="lead">${esc(p.summary)}</p>
     </div>
     <dl class="project-facts">
-      <div><dt>Role</dt><dd>${esc(p.role)}</dd></div>
-      <div><dt>Client</dt><dd>${esc(p.client)}</dd></div>
+      ${p.role ? `<div><dt>Role</dt><dd>${esc(p.role)}</dd></div>` : ""}
+      <div><dt>${/^with /i.test(p.client) ? "Credit" : "Client"}</dt><dd>${esc(p.client)}</dd></div>
       <div><dt>Scope</dt><dd>${esc(p.scope)}</dd></div>
       <div><dt>Location</dt><dd>${esc(p.location)}</dd></div>
     </dl>

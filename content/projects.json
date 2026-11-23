@@ -111,7 +111,7 @@
       "type": "Residential renovation",
       "summary": "Residential renovation concept featuring a custom kitchen, master bathroom, and powder room, with a focus on timeless design, bespoke millwork, and curated material selections.",
       "role": "Interior Designer",
-      "client": "A. Harrison",
+      "client": "Private client",
       "scope": "Kitchen, master bathroom and powder room",
       "cover": "harrison-kitchen",
       "body": [
@@ -135,7 +135,7 @@
     },
     {
       "slug": "collins-apartment",
-      "status": "draft",
+      "status": "published",
       "sector": "residential",
       "title": "Collins Apartment",
       "location": "Miami Beach, FL",
@@ -145,7 +145,6 @@
       "client": "With Robert Rionda Interiors",
       "scope": "Full unit — furniture plan, RCP, millwork and bathroom elevations",
       "cover": "collins-living-study",
-      "draftNote": "New portfolio entry built from the Insights article. Confirm credit wording and permission to show this project in the Portfolio before publishing.",
       "body": [
         "Beyond the living and study render, the deliverables included a furniture plan and reflected ceiling plan for the full unit, plus detailed elevations for the primary bedroom's custom millwork wall and the bathroom's stone and finish layout — the drawings a contractor needs to build the space correctly."
       ],
@@ -170,17 +169,16 @@
     },
     {
       "slug": "rosemurgy-residence",
-      "status": "draft",
+      "status": "published",
       "sector": "residential",
       "title": "Rosemurgy Residence",
       "location": "Boca Raton, FL",
       "type": "Residential interior",
       "summary": "A contemporary residential interior designed around warm natural materials, custom millwork, and layered lighting to create a refined yet inviting living environment.",
-      "role": "To be confirmed",
-      "client": "To be confirmed",
+      "role": "",
+      "client": "With Robert Rionda Interiors",
       "scope": "Furniture plan, lighting RCPs and custom fireplace detail",
       "cover": "rosemurgy-family-room",
-      "draftNote": "Role and client are not stated on the current site. Confirm both before publishing.",
       "body": [
         "Beyond the family room, dining room and living room, the documentation included a full furniture plan, reflected ceiling plans for the lighting layout and a custom fireplace detail — all resolved on paper before they were built on site."
       ],
