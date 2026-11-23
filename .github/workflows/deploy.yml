@@ -1,0 +1,95 @@
+# Deploys approved changes.
+#  - Every merge to main (an approved pull request) deploys automatically to STAGING on Hostinger.
+#  - PRODUCTION (the public domain) is a separate job that only runs when:
+#      1. the repository variable PRODUCTION_ENABLED is "true"  (set only after Valeria approves the domain switch), and
+#      2. a required reviewer approves the "production" environment in GitHub.
+#  - Rollback: re-run this workflow manually with an older commit SHA or tag in "ref".
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Commit SHA or tag to deploy (blank = latest main). Use this to roll back."
+        required: false
+        default: ""
+      target:
+        description: "Where to deploy"
+        type: choice
+        options: [staging, production]
+        default: staging
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  staging:
+    if: github.event_name == 'push' || inputs.target == 'staging'
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: ${{ vars.STAGING_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build (staging = noindex)
+        run: |
+          node scripts/build.mjs --env=staging
+          node scripts/check.mjs dist
+      - name: Upload to Hostinger (staging folder)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          port: ${{ vars.FTP_PORT || 21 }}
+          local-dir: ./dist/
+          server-dir: ${{ vars.STAGING_DIR }}
+          exclude: |
+            **/build-info.json
+      - name: Verify staging is online
+        run: node scripts/smoke.mjs "${{ vars.STAGING_URL }}"
+
+  production:
+    if: ${{ !cancelled() && vars.PRODUCTION_ENABLED == 'true' && (needs.staging.result == 'success' || needs.staging.result == 'skipped') && (github.event_name == 'push' || inputs.target == 'production') }}
+    needs: [staging]
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://gomezleon.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build (production)
+        run: |
+          node scripts/build.mjs --env=production
+          node scripts/check.mjs dist
+      - name: Upload to Hostinger (public_html)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          port: ${{ vars.FTP_PORT || 21 }}
+          local-dir: ./dist/
+          server-dir: ${{ vars.PRODUCTION_DIR }}
+          exclude: |
+            **/build-info.json
+      - name: Verify the public site is online
+        run: node scripts/smoke.mjs "https://gomezleon.com"

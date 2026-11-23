@@ -1,0 +1,26 @@
+{
+  "name": "Gomez Leon Design & Build",
+  "shortName": "Gomez Leon",
+  "url": "https://gomezleon.com",
+  "tagline": "Hospitality design & build studio in Miami",
+  "email": "info@gomezleon.com",
+  "phone": "305-491-8486",
+  "phoneHref": "+13054918486",
+  "location": "Miami, FL",
+  "serviceArea": "South Florida, the Caribbean and remote projects",
+  "founder": "Valeria Leon",
+  "social": [
+    { "label": "Instagram", "url": "https://www.instagram.com/gomezleon.design/" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/company/108035387/" },
+    { "label": "Pinterest", "url": "https://www.pinterest.com/gomezleondesign/" },
+    { "label": "Facebook", "url": "https://www.facebook.com/arch.ValeriaLe0n/" }
+  ],
+  "nav": [
+    { "label": "Hospitality", "path": "/hospitality/" },
+    { "label": "Portfolio", "path": "/portfolio/" },
+    { "label": "Services", "path": "/services/" },
+    { "label": "About", "path": "/about/" },
+    { "label": "Insights", "path": "/insights/" }
+  ],
+  "cta": { "label": "Begin your project", "path": "/contact/" }
+}

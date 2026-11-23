@@ -1,0 +1,35 @@
+# Runs on every pull request: builds, checks quality, and attaches a preview Valeria can open.
+name: CI — build & preview
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Production build + quality gate
+        run: |
+          npm run build
+          npm run check
+
+      - name: Preview build (drafts visible, opens from disk)
+        run: |
+          npm run build:preview
+          npm run check:preview
+
+      - name: Upload preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ github.event.pull_request.number || github.run_number }}
+          path: dist-preview
+          retention-days: 14

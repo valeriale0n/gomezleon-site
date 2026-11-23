@@ -1,0 +1,144 @@
+{
+  "_about": "Image manifest. 'source' is the original file inside the WordPress uploads folder (wp-content/uploads). Run scripts/optimize_images.py to regenerate the optimized WebP files in src/assets/img. 'legacy' keeps the old public URL so .htaccess can redirect it.",
+  "images": {
+    "hero-arches": {
+      "source": "2026/07/chatgpt-image-22-feb-2026-20_24_41.webp",
+      "widths": [800, 1536],
+      "alt": "Arched plaster interior with a round stone table, cane chairs and soft natural light"
+    },
+    "arches-table": {
+      "source": "2026/07/chatgpt-image-21-feb-2026-15_50_48.webp",
+      "widths": [800, 1536],
+      "alt": "Warm plaster arches and a curved stone dining table in natural light"
+    },
+    "material-swatches-hand": {
+      "source": "2026/07/chatgpt-image-22-feb-2026-13_59_04.webp",
+      "widths": [600, 1024],
+      "alt": "Fabric and material swatches selected by hand for an interior design project",
+      "legacy": "2026/07/chatgpt-image-22-feb-2026-13_59_04.webp"
+    },
+    "coordination-desk": {
+      "source": "2026/07/chatgpt-image-22-feb-2026-14_01_19.webp",
+      "widths": [600, 1024],
+      "alt": "Laptop, blueprints, and phone on a desk representing design-build coordination",
+      "legacy": "2026/07/chatgpt-image-22-feb-2026-14_01_19.webp"
+    },
+    "construction-framing": {
+      "source": "2026/07/chatgpt-image-22-feb-2026-14_02_26.webp",
+      "widths": [600, 1024],
+      "alt": "Metal stud framing and construction tools on an interior renovation job site",
+      "legacy": "2026/07/chatgpt-image-22-feb-2026-14_02_26.webp"
+    },
+    "founder-valeria": {
+      "source": "2026/07/chatgpt-image-8-mar-2026-19_23_10.webp",
+      "widths": [400, 800],
+      "alt": "Valeria Leon, Founder and Lead Designer of Gomez Leon Design & Build",
+      "legacy": "2026/07/chatgpt-image-8-mar-2026-19_23_10.webp"
+    },
+    "materials-table": {
+      "source": "2026/07/chatgpt-image-8-mar-2026-19_53_39.webp",
+      "widths": [600, 1024],
+      "alt": "Fabric swatches, blueprints, and design materials arranged on a wood table",
+      "legacy": "2026/07/chatgpt-image-8-mar-2026-19_53_39.webp"
+    },
+    "studio-materials": {
+      "source": "2026/07/chatgpt-image-15-mar-2026-17_21_24.webp",
+      "widths": [800, 1536],
+      "alt": "Stone, wood and textile samples on a studio table",
+      "legacy": "2026/07/chatgpt-image-15-mar-2026-17_21_24.webp"
+    },
+    "marble-wood-detail": {
+      "source": "2026/07/chatgpt-image-15-mar-2026-17_44_53-2.webp",
+      "widths": [800, 1536],
+      "alt": "Sunlit marble and wood interior detail with a minimalist ceramic bowl",
+      "legacy": "2026/07/chatgpt-image-15-mar-2026-17_44_53-2.webp"
+    },
+    "texture-ivory": {
+      "source": "2026/07/chatgpt-image-8-mar-2026-20_07_14.webp",
+      "widths": [1536],
+      "alt": ""
+    },
+    "texture-olive": {
+      "source": "2026/07/chatgpt-image-8-mar-2026-20_09_05.webp",
+      "widths": [1536],
+      "alt": "",
+      "legacy": "2026/07/chatgpt-image-8-mar-2026-20_09_05.webp"
+    },
+    "courtyard-entrance": {
+      "source": "2026/07/2-3.webp",
+      "widths": [540, 1080],
+      "alt": "Courtyard by Marriott Aruba entrance",
+      "legacy": "2026/07/2-3.webp"
+    },
+    "courtyard-before": {
+      "source": "2026/07/2-4.webp",
+      "widths": [540, 1080],
+      "alt": "The original resort before its conversion to Courtyard by Marriott Aruba"
+    },
+    "courtyard-guest-room": {
+      "source": "2026/07/4.webp",
+      "widths": [540, 1080],
+      "alt": "Hotel guest room at Courtyard by Marriott Aruba with a blue lounge chair and wood-paneled headboard",
+      "legacy": "2026/07/4.webp"
+    },
+    "courtyard-highlights": {
+      "source": "2026/07/6.webp",
+      "widths": [540, 1080],
+      "alt": "Courtyard by Marriott Aruba project highlights",
+      "legacy": "2026/07/6.webp"
+    },
+    "allegra-dining": {
+      "source": "2026/07/4-2.webp",
+      "widths": [540, 1080],
+      "alt": "Allegra Bistro dining room",
+      "legacy": "2026/07/4-2.webp"
+    },
+    "hudson-guest-room": {
+      "source": "2026/07/3.webp",
+      "widths": [540, 1080],
+      "alt": "The Hudson South Beach guest room design",
+      "legacy": "2026/07/3.webp"
+    },
+    "hudson-concept": {
+      "source": "2026/07/2-2.webp",
+      "widths": [540, 1080],
+      "alt": "Concept mood board for a Hudson South Beach hospitality design-build project",
+      "legacy": "2026/07/2-2.webp"
+    },
+    "harrison-kitchen": {
+      "source": "2026/07/2-5.webp",
+      "widths": [540, 1080],
+      "alt": "Harrison House kitchen renovation with a marble waterfall island and herringbone wood flooring",
+      "legacy": "2026/07/2-5.webp"
+    },
+    "harrison-powder-room": {
+      "source": "2026/07/3-2.webp",
+      "widths": [540, 1080],
+      "alt": "Harrison House powder room with a stone vanity and warm wall sconces"
+    },
+    "collins-living-study": {
+      "source": "2026/07/collins-apartment-living-study.webp",
+      "widths": [800, 1600],
+      "alt": "Collins Apartment living and study render, a waterfront apartment renovation in Miami Beach",
+      "legacy": "2026/07/collins-apartment-living-study.webp"
+    },
+    "collins-documentation": {
+      "source": "2026/07/collins-apartment-documentation.webp",
+      "widths": [800, 1600],
+      "alt": "Collins Apartment design documentation including furniture plan, reflected ceiling plan, and millwork elevations",
+      "legacy": "2026/07/collins-apartment-documentation.webp"
+    },
+    "rosemurgy-family-room": {
+      "source": "2026/07/rosemurgy-residence-family-room.webp",
+      "widths": [800, 1600],
+      "alt": "Rosemurgy Residence family room with pool table and custom millwork, a contemporary home in Boca Raton",
+      "legacy": "2026/07/rosemurgy-residence-family-room.webp"
+    },
+    "rosemurgy-living": {
+      "source": "2026/07/rosemurgy-residence-living.webp",
+      "widths": [800, 1600],
+      "alt": "Rosemurgy Residence dining room, bedroom, and living room renders",
+      "legacy": "2026/07/rosemurgy-residence-living.webp"
+    }
+  }
+}

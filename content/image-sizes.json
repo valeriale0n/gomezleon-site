@@ -1,0 +1,98 @@
+{
+  "hero-arches": {
+    "w": 1536,
+    "h": 1024
+  },
+  "arches-table": {
+    "w": 1536,
+    "h": 1024
+  },
+  "material-swatches-hand": {
+    "w": 1024,
+    "h": 1536
+  },
+  "coordination-desk": {
+    "w": 1024,
+    "h": 1536
+  },
+  "construction-framing": {
+    "w": 1024,
+    "h": 1536
+  },
+  "founder-valeria": {
+    "w": 877,
+    "h": 863
+  },
+  "materials-table": {
+    "w": 1024,
+    "h": 1536
+  },
+  "studio-materials": {
+    "w": 1536,
+    "h": 1024
+  },
+  "marble-wood-detail": {
+    "w": 1536,
+    "h": 864
+  },
+  "texture-ivory": {
+    "w": 1536,
+    "h": 1024
+  },
+  "texture-olive": {
+    "w": 1536,
+    "h": 1024
+  },
+  "courtyard-entrance": {
+    "w": 1080,
+    "h": 1350
+  },
+  "courtyard-before": {
+    "w": 1080,
+    "h": 1350
+  },
+  "courtyard-guest-room": {
+    "w": 1080,
+    "h": 1350
+  },
+  "courtyard-highlights": {
+    "w": 1080,
+    "h": 1350
+  },
+  "allegra-dining": {
+    "w": 1080,
+    "h": 1350
+  },
+  "hudson-guest-room": {
+    "w": 1080,
+    "h": 1350
+  },
+  "hudson-concept": {
+    "w": 1080,
+    "h": 1350
+  },
+  "harrison-kitchen": {
+    "w": 1080,
+    "h": 1350
+  },
+  "harrison-powder-room": {
+    "w": 1080,
+    "h": 1350
+  },
+  "collins-living-study": {
+    "w": 1600,
+    "h": 900
+  },
+  "collins-documentation": {
+    "w": 1600,
+    "h": 900
+  },
+  "rosemurgy-family-room": {
+    "w": 1600,
+    "h": 900
+  },
+  "rosemurgy-living": {
+    "w": 1600,
+    "h": 900
+  }
+}

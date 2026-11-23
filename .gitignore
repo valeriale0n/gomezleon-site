@@ -1,0 +1,6 @@
+dist/
+dist-preview/
+*.zip
+node_modules/
+.DS_Store
+forms-data/

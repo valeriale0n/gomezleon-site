@@ -1,0 +1,207 @@
+{
+  "_about": "Portfolio projects, in display order. status: 'published' appears on the live site; 'draft' appears only in preview builds (npm run build:preview) until Valeria approves it. Keep role and client credits exactly as approved.",
+  "projects": [
+    {
+      "slug": "courtyard-marriott-aruba",
+      "status": "published",
+      "featured": true,
+      "sector": "hospitality",
+      "title": "Courtyard by Marriott Aruba",
+      "location": "Aruba",
+      "type": "Resort conversion",
+      "summary": "The transformation of The Mill Resort & Suites into a Courtyard by Marriott resort — a full redesign of lobby, restaurant, kids club, and meeting rooms, delivered to Marriott brand standards.",
+      "role": "Senior Project Architect, Interior Design Coordination",
+      "client": "OYDECA for CVK Holding Aruba N.V.",
+      "scope": "256-key resort conversion",
+      "cover": "courtyard-entrance",
+      "body": [
+        "The project took an operating resort through a complete brand conversion. The lobby, restaurant, kids club and meeting rooms were redesigned from concept through Marriott brand-standard documentation.",
+        "Because the property stayed open, the work was organized as a multi-phase renovation, coordinated with local and international vendors and consultants so that guests and operations were protected at every stage."
+      ],
+      "highlights": [
+        "256-key resort conversion",
+        "10+ hospitality spaces coordinated",
+        "Designed to Marriott brand standards",
+        "Multi-phase renovation strategy while the property remained operational",
+        "Local and international vendor and consultant coordination"
+      ],
+      "gallery": [
+        {
+          "image": "courtyard-entrance",
+          "caption": "Arrival — the new entrance"
+        },
+        {
+          "image": "courtyard-before",
+          "caption": "Where it started — the existing resort"
+        },
+        {
+          "image": "courtyard-guest-room",
+          "caption": "Guest room"
+        },
+        {
+          "image": "courtyard-highlights",
+          "caption": "Project highlights"
+        }
+      ]
+    },
+    {
+      "slug": "allegra-bistro",
+      "status": "published",
+      "sector": "hospitality",
+      "title": "Allegra Bistro",
+      "location": "Aruba",
+      "type": "Restaurant",
+      "summary": "A ground-up restaurant designed end to end — from demolition of the existing structure through kitchen installation, finishes, and furniture — into a warm, cohesive dining environment.",
+      "role": "Lead Architect & Interior Designer",
+      "client": "OYDECA for CVK Holding Aruba N.V.",
+      "scope": "Ground-up restaurant",
+      "cover": "allegra-dining",
+      "body": [
+        "Allegra Bistro was built from the ground up. The work began with the demolition of the existing structure and continued through the kitchen installation, finishes and furniture, so that the dining room, the service flow and the back of house were resolved as one design."
+      ],
+      "highlights": [
+        "Demolition of the existing structure through final furniture",
+        "Kitchen layout and installation coordinated with the dining experience",
+        "Finishes and furniture selected for a warm, cohesive room"
+      ],
+      "gallery": [
+        {
+          "image": "allegra-dining",
+          "caption": "The dining room"
+        }
+      ]
+    },
+    {
+      "slug": "the-hudson-south-beach",
+      "status": "published",
+      "sector": "hospitality",
+      "title": "The Hudson South Beach",
+      "location": "Miami Beach, FL",
+      "type": "Boutique hotel",
+      "summary": "Boutique hotel guest room renovation focused on enhancing comfort, functionality, and the overall guest experience through updated finishes, FF&E selections, and design development.",
+      "role": "Interior Designer",
+      "client": "Miami Rent Me",
+      "scope": "Guest room renovation",
+      "cover": "hudson-guest-room",
+      "body": [
+        "The renovation focused on the guest room: how it feels on arrival, how it works for a short stay, and how its finishes hold up to constant turnover. Updated finishes, FF&E selections and design development were set around comfort and function first."
+      ],
+      "highlights": [
+        "Guest room design development",
+        "Updated finishes and FF&E selections",
+        "Comfort and durability for short-stay operations"
+      ],
+      "gallery": [
+        {
+          "image": "hudson-guest-room",
+          "caption": "Guest room design"
+        },
+        {
+          "image": "hudson-concept",
+          "caption": "Concept board"
+        }
+      ]
+    },
+    {
+      "slug": "harrison-house",
+      "status": "published",
+      "sector": "residential",
+      "title": "Harrison House",
+      "location": "Hollywood, FL",
+      "type": "Residential renovation",
+      "summary": "Residential renovation concept featuring a custom kitchen, master bathroom, and powder room, with a focus on timeless design, bespoke millwork, and curated material selections.",
+      "role": "Interior Designer",
+      "client": "A. Harrison",
+      "scope": "Kitchen, master bathroom and powder room",
+      "cover": "harrison-kitchen",
+      "body": [
+        "A renovation concept for the kitchen, master bathroom and powder room. The kitchen is organized around a marble waterfall island and herringbone wood flooring, and bespoke millwork carries through all three rooms so the house reads as one composition."
+      ],
+      "highlights": [
+        "Custom kitchen with bespoke millwork",
+        "Master bathroom and powder room",
+        "Curated, durable material selections"
+      ],
+      "gallery": [
+        {
+          "image": "harrison-kitchen",
+          "caption": "The kitchen"
+        },
+        {
+          "image": "harrison-powder-room",
+          "caption": "Powder room"
+        }
+      ]
+    },
+    {
+      "slug": "collins-apartment",
+      "status": "draft",
+      "sector": "residential",
+      "title": "Collins Apartment",
+      "location": "Miami Beach, FL",
+      "type": "Apartment renovation",
+      "summary": "A waterfront apartment renovation focused on creating a warm, contemporary interior through custom millwork, curated finishes, and thoughtful space planning.",
+      "role": "Interior Designer & Project Coordinator",
+      "client": "With Robert Rionda Interiors",
+      "scope": "Full unit — furniture plan, RCP, millwork and bathroom elevations",
+      "cover": "collins-living-study",
+      "draftNote": "New portfolio entry built from the Insights article. Confirm credit wording and permission to show this project in the Portfolio before publishing.",
+      "body": [
+        "Beyond the living and study render, the deliverables included a furniture plan and reflected ceiling plan for the full unit, plus detailed elevations for the primary bedroom's custom millwork wall and the bathroom's stone and finish layout — the drawings a contractor needs to build the space correctly."
+      ],
+      "highlights": [
+        "Furniture plan and reflected ceiling plan",
+        "Primary bedroom millwork wall elevations",
+        "Bathroom stone and finish layout"
+      ],
+      "gallery": [
+        {
+          "image": "collins-living-study",
+          "caption": "Living and study",
+          "span": 2
+        },
+        {
+          "image": "collins-documentation",
+          "caption": "Documentation set",
+          "span": 2
+        }
+      ],
+      "coverPosition": "0% 50%"
+    },
+    {
+      "slug": "rosemurgy-residence",
+      "status": "draft",
+      "sector": "residential",
+      "title": "Rosemurgy Residence",
+      "location": "Boca Raton, FL",
+      "type": "Residential interior",
+      "summary": "A contemporary residential interior designed around warm natural materials, custom millwork, and layered lighting to create a refined yet inviting living environment.",
+      "role": "To be confirmed",
+      "client": "To be confirmed",
+      "scope": "Furniture plan, lighting RCPs and custom fireplace detail",
+      "cover": "rosemurgy-family-room",
+      "draftNote": "Role and client are not stated on the current site. Confirm both before publishing.",
+      "body": [
+        "Beyond the family room, dining room and living room, the documentation included a full furniture plan, reflected ceiling plans for the lighting layout and a custom fireplace detail — all resolved on paper before they were built on site."
+      ],
+      "highlights": [
+        "Full furniture plan",
+        "Reflected ceiling plans for lighting",
+        "Custom fireplace detail"
+      ],
+      "gallery": [
+        {
+          "image": "rosemurgy-family-room",
+          "caption": "Family room",
+          "span": 2
+        },
+        {
+          "image": "rosemurgy-living",
+          "caption": "Dining, bedroom and living",
+          "span": 2
+        }
+      ],
+      "coverPosition": "0% 50%"
+    }
+  ]
+}
