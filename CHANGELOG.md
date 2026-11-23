@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-23 — v1.0.1 (Review)
+
+Decisiones de Valeria aplicadas (ver docs/PENDING-DECISIONS.md):
+- Courtyard y Allegra se presentan como experiencia del estudio. Rol y cliente se mantienen visibles.
+- Collins Apartment y Rosemurgy Residence publicados con el crédito "With Robert Rionda Interiors". La fila de rol se oculta cuando no hay dato.
+- Harrison House: cliente "Private client".
+- About: retirada la mención a proyectos comerciales.
+- Confirmados: 8+ años, Valeria Leon, info@gomezleon.com, campo "Property location".
+
 ## 2026-11-23 — v1.0.0 (Review: pendiente de aprobación)
 
 Rediseño completo de gomezleon.com a partir de la exportación de WordPress del 23 nov 2026 y del GL Identity System v1.0.0.
