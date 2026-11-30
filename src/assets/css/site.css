@@ -435,3 +435,30 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 1.4rem; }
   .site-header, .site-footer, .cta-band, .env-banner { display: none; }
   body { background: #fff; }
 }
+
+/* ---------- Studio Support & Design Partnerships ---------- */
+.ss-figure { margin: 0; }
+.ss-figure img { width: 100%; height: auto; display: block; }
+.ss-figure figcaption { font-size: var(--step--1); color: var(--taupe-text); letter-spacing: .04em; margin-top: .6rem; }
+.ss-hero-figure { margin: 0; }
+.ss-hero-figure figcaption { font-size: var(--step--1); color: var(--taupe-text); letter-spacing: .05em; padding: .7rem clamp(1.25rem, 4vw, 3rem) 0; text-align: right; }
+.ss-services { display: grid; gap: 0; border-top: 1px solid rgba(26, 26, 26, .18); }
+.ss-service { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; padding: clamp(1.8rem, 4vw, 3rem) 0; border-bottom: 1px solid rgba(26, 26, 26, .18); }
+.ss-service .ss-figure { background: var(--white); }
+.ss-service .ss-figure img { aspect-ratio: 4 / 3; object-fit: contain; background: var(--white); }
+.ss-service h3 { font-size: var(--step-2); margin: 0 0 .7rem; }
+.ss-service p:last-child { margin: 0; max-width: var(--measure); }
+.ss-code { font-family: var(--serif); color: var(--olive); font-size: var(--step-1); margin: 0 0 .4rem; }
+.ss-drawings .ss-figure img { border: 1px solid rgba(172, 165, 153, .45); }
+@media (max-width: 760px) { .ss-service { grid-template-columns: 1fr; } }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+@media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+.field select { width: 100%; font: inherit; font-weight: 300; color: var(--charcoal); background: var(--ivory); border: 1px solid rgba(172, 165, 153, .8); border-radius: var(--radius); padding: .9rem 1rem; }
+.field select:focus { border-color: var(--olive); outline: none; box-shadow: 0 0 0 3px rgba(86, 86, 63, .15); }
+.choices-services { grid-template-columns: 1fr; }
+.choices-services .choice span { text-align: left; padding: .8rem 1rem; }
+.choices-services .choice strong { font-weight: 500; margin-right: .5rem; }
+.studio-band { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end; border-top: 1px solid rgba(26, 26, 26, .18); border-bottom: 1px solid rgba(26, 26, 26, .18); padding: clamp(1.8rem, 4vw, 3rem) 0; }
+.studio-band h2 { font-size: var(--step-2); margin-bottom: .6rem; }
+.studio-band p:last-child { margin: 0; max-width: var(--measure); }
+@media (max-width: 760px) { .studio-band { grid-template-columns: 1fr; } }

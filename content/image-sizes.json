@@ -94,5 +94,37 @@
   "rosemurgy-living": {
     "w": 1600,
     "h": 900
+  },
+  "ss-lounge": {
+    "w": 1448,
+    "h": 1086
+  },
+  "ss-floor-plan": {
+    "w": 756,
+    "h": 536
+  },
+  "ss-sections": {
+    "w": 811,
+    "h": 684
+  },
+  "ss-cabinetry": {
+    "w": 713,
+    "h": 508
+  },
+  "ss-millwork": {
+    "w": 641,
+    "h": 521
+  },
+  "ss-kitchen": {
+    "w": 579,
+    "h": 435
+  },
+  "ss-concept-board": {
+    "w": 580,
+    "h": 435
+  },
+  "ss-bathroom-board": {
+    "w": 768,
+    "h": 432
   }
 }

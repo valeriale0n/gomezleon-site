@@ -139,6 +139,49 @@
       "widths": [800, 1600],
       "alt": "Rosemurgy Residence dining room, bedroom, and living room renders",
       "legacy": "2026/07/rosemurgy-residence-living.webp"
+    },
+    "ss-lounge": {
+      "source": "external:GLD B2B Mini Portfolio v03 (2026-11-30), extracted image x-018",
+      "widths": [800, 1448],
+      "alt": "Warm residential lounge with a wood-slat ceiling, linear pendants and deep sectional seating",
+      "credit": "With Robert Rionda Interiors"
+    },
+    "ss-floor-plan": {
+      "source": "external:GLD B2B Mini Portfolio v03 (2026-11-30), extracted image x-007",
+      "widths": [756],
+      "alt": "AutoCAD floor plan with room layout and area schedule"
+    },
+    "ss-sections": {
+      "source": "external:GLD B2B Mini Portfolio v03 (2026-11-30), extracted image x-011",
+      "widths": [811],
+      "alt": "Restaurant cross-section and lengthwise sections showing interior elevations"
+    },
+    "ss-cabinetry": {
+      "source": "external:GLD B2B Mini Portfolio v03 (2026-11-30), extracted image x-010",
+      "widths": [713],
+      "alt": "Cabinetry elevation, side elevation and floor plan with dimensions"
+    },
+    "ss-millwork": {
+      "source": "external:GLD B2B Mini Portfolio v03 (2026-11-30), extracted image x-012",
+      "widths": [641],
+      "alt": "Custom millwork details: enlarged plan, sections, focal table and booth seating"
+    },
+    "ss-kitchen": {
+      "source": "external:GLD B2B Mini Portfolio v03 (2026-11-30), extracted image x-016",
+      "widths": [579],
+      "alt": "Kitchen visualization with light wood cabinetry, a waterfall island and three pendant lights",
+      "credit": "Private client"
+    },
+    "ss-concept-board": {
+      "source": "external:GLD B2B Mini Portfolio v03 (2026-11-30), extracted image x-013",
+      "widths": [580],
+      "alt": "Concept board with coastal photography, rattan, sage tile and natural material samples"
+    },
+    "ss-bathroom-board": {
+      "source": "external:GLD B2B Mini Portfolio v03 (2026-11-30), extracted image x-017",
+      "widths": [768],
+      "alt": "Procurement board for a bathroom with selected art, hardware, shower curtain and accessories",
+      "credit": "Private client"
     }
   }
 }

@@ -49,8 +49,9 @@
   var form = document.querySelector("form[data-contact]");
   if (form) {
     var status = form.querySelector(".form-status");
+    var okMsg = form.getAttribute("data-success") || "Thank you. Your message has been received — we will reply within two business days.";
     var params = new URLSearchParams(window.location.search);
-    if (params.get("status") === "sent") show("ok", "Thank you. Your message has been received — we will reply within two business days.");
+    if (params.get("status") === "sent") show("ok", okMsg);
     if (params.get("status") === "error") show("err", "Something went wrong. Please email info@gomezleon.com or call 305-491-8486.");
     var started = form.querySelector("input[name=started]");
     if (started) started.value = String(Date.now());
@@ -69,7 +70,7 @@
       fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (res) {
-          if (res.ok) { form.reset(); show("ok", "Thank you. Your message has been received — we will reply within two business days."); }
+          if (res.ok) { form.reset(); show("ok", okMsg); }
           else { show("err", res.message || "Please review the highlighted fields and try again."); }
         })
         .catch(function () { show("err", "We could not send your message. Please email info@gomezleon.com or call 305-491-8486."); })
