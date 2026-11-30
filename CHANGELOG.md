@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-30 — CI
+
+- El despliegue a staging se omite sin marcar error mientras falte la variable `STAGING_URL` en GitHub.
+- `actions/checkout` y `actions/setup-node` pasan a v5 (Node 24).
+
 ## 2026-11-30 — v1.1.4 (Studio Support aprobada)
 
 - Valeria aprobó **Studio Support & Design Partnerships**: la página pasa a `published`. Aparece en el footer, en Services y en el sitemap. URL: `https://gomezleon.com/studio-support/`.
