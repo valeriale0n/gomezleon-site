@@ -149,12 +149,14 @@
     "ss-floor-plan": {
       "source": "external:Drive · Services/Floorplan.png",
       "widths": [800, 1600],
-      "alt": "AutoCAD floor plan with room layout and area schedule"
+      "alt": "AutoCAD floor plan with room layout and area schedule",
+      "credit": "Montaditos Restaurant · In collaboration with Arch. Susana Muchacho"
     },
     "ss-sections": {
       "source": "external:Drive · Services/sections.png",
       "widths": [800, 1600],
-      "alt": "Restaurant cross-section and lengthwise sections showing interior elevations"
+      "alt": "Restaurant cross-section and lengthwise sections showing interior elevations",
+      "credit": "Allegra Bistro · Prior professional experience of Valeria Leon"
     },
     "ss-cabinetry": {
       "source": "external:Drive · Services/millwork.png",
@@ -167,8 +169,8 @@
       "alt": "Custom millwork details: enlarged plan, sections, focal table and booth seating"
     },
     "ss-kitchen": {
-      "source": "external:GLD B2B Mini Portfolio v03 (2026-11-30), extracted image x-016",
-      "widths": [579],
+      "source": "external:Drive · Warm Modern Kitchen with Island Seating.png",
+      "widths": [800, 1447],
       "alt": "Kitchen visualization with light wood cabinetry, a waterfall island and three pendant lights",
       "credit": "Private client"
     },
@@ -182,6 +184,12 @@
       "widths": [800, 1600],
       "alt": "Procurement board for a bathroom with selected art, hardware, shower curtain and accessories",
       "credit": "Private client"
+    },
+    "ss-restaurant": {
+      "source": "external:Drive · Services/render inteiror comercial.png",
+      "widths": [800, 1537],
+      "alt": "Restaurant interior visualization with backlit wall niches, a suspended glass rack over the bar and wood dining tables",
+      "credit": "Montaditos Restaurant · In collaboration with Arch. Susana Muchacho"
     }
   }
 }

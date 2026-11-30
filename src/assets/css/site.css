@@ -449,7 +449,7 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 1.4rem; }
 .ss-service h3 { font-size: var(--step-2); margin: 0 0 .7rem; }
 .ss-service p:last-child { margin: 0; max-width: var(--measure); }
 .ss-code { font-family: var(--serif); color: var(--olive); font-size: var(--step-1); margin: 0 0 .4rem; }
-.ss-drawings .ss-figure img { border: 1px solid rgba(172, 165, 153, .45); }
+.ss-drawings .ss-figure img { border: 1px solid rgba(172, 165, 153, .45); aspect-ratio: 4 / 3; object-fit: contain; background: var(--white); }
 @media (max-width: 760px) { .ss-service { grid-template-columns: 1fr; } }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
 @media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }

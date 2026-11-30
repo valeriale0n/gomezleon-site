@@ -41,13 +41,18 @@ Registro de las discrepancias encontradas en la exportación de gomezleon.com (2
 - **Restaurante del portafolio (pág. 5):** crédito "Private client · With Arch. Susana Muchacho".
 - **Imágenes de Studio Support:** sustituidas por los originales de la carpeta Services de Drive. El board de Bathroom 2 se recortó para quitar el nombre del proyecto.
 
+## Resueltas — 30 nov 2026 (cierre)
+
+- **Montaditos Restaurant:** crédito "In collaboration with Arch. Susana Muchacho". El render se usa en S03 y la planta en S01, con ese crédito.
+- **Secciones de restaurante:** son de Allegra Bistro. Crédito: "Allegra Bistro · Prior professional experience of Valeria Leon".
+- **PDF del portafolio:** versión corregida y comprimida de Valeria (937 KB) en `src/assets/docs/`. Menciona "December 2026 availability": sustituir en enero por una versión sin fecha.
+- **Cocina (S02):** original en alta resolución. Pasa a S02; el alzado de carpintería se muestra en Capacidad técnica.
+- **Rol en Rosemurgy Residence:** "Project Manager, Robert Rionda Interiors".
+
 ## Abiertas
 
-- **Render del restaurante:** muestra el rótulo de una marca comercial. No se publica en la web mientras el crédito sea "Private client".
-- **Planos y secciones de restaurante (S01, capacidad técnica):** si son del mismo restaurante, añadir el crédito "Private client · With Arch. Susana Muchacho".
-- **PDF del portafolio:** la versión corregida (Valeria Leon, "December 2026 availability") pesa más de 10 MB y no se puede descargar desde Drive con el conector. Sustituir `src/assets/docs/gomezleon-studio-support-portfolio.pdf` cuando llegue adjunta.
-- **Cocina (S03):** solo existe en baja resolución (579 px). Sustituir por el original.
-- **Rol en Rosemurgy Residence:** cuando Valeria lo confirme, añadir `"role"` en `content/projects.json`.
+- **Detalles de carpintería (Millwork detail):** confirmar proyecto y crédito.
+- **PDF del portafolio en enero:** versión sin fecha.
 - **Username de Facebook:** cuando cambie, actualizar `content/site.json` y `src/pages/contact.html`.
 - **Imágenes del portfolio sin texto incrustado:** sustituir cuando existan.
 
