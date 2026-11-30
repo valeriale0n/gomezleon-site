@@ -48,6 +48,21 @@ jobs:
           node scripts/build.mjs --env=staging
           node scripts/check.mjs dist
       - name: Upload to Hostinger (staging folder)
+        id: upload1
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          port: ${{ vars.FTP_PORT || 21 }}
+          local-dir: ./dist/
+          server-dir: ${{ vars.STAGING_DIR }}
+          exclude: |
+            **/build-info.json
+      - name: Upload to Hostinger (retry after a dropped connection)
+        if: steps.upload1.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -63,7 +78,8 @@ jobs:
         run: node scripts/smoke.mjs "${{ vars.STAGING_URL }}"
 
   production:
-    if: ${{ !cancelled() && vars.PRODUCTION_ENABLED == 'true' && (needs.staging.result == 'success' || needs.staging.result == 'skipped') && (github.event_name == 'push' || inputs.target == 'production') }}
+    # El interruptor vive en deploy.json (production: true/false), aprobado por Valeria en el chat.
+    if: ${{ !cancelled() && (needs.staging.result == 'success' || needs.staging.result == 'skipped') && (github.event_name == 'push' || inputs.target == 'production') }}
     needs: [staging]
     runs-on: ubuntu-latest
     environment:
@@ -76,11 +92,45 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      - name: Production switch (deploy.json)
+        id: gate
+        run: |
+          enabled=$(node -e "console.log(require('./deploy.json').production === true ? 'true' : 'false')")
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
+          echo "Production enabled: $enabled"
       - name: Build (production)
+        if: steps.gate.outputs.enabled == 'true'
         run: |
           node scripts/build.mjs --env=production
           node scripts/check.mjs dist
+      - name: Back up the current public_html (before publishing)
+        if: steps.gate.outputs.enabled == 'true'
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          REMOTE_DIR: ${{ vars.PRODUCTION_DIR || './' }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+          mkdir -p backup
+          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set ftp:ssl-allow true; set ssl:verify-certificate no;
+            set net:max-retries 5; set net:reconnect-interval-base 5; set net:timeout 30;
+            mirror --parallel=4 --exclude-glob preview/ --exclude-glob .ftp-deploy-sync-state.json '$REMOTE_DIR' backup/;
+            quit"
+          echo "Backed up $(find backup -type f | wc -l) files ($(du -sh backup | cut -f1))"
+          tar -czf public_html-backup.tar.gz -C backup .
+      - name: Store the backup (90 days)
+        if: steps.gate.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: public_html-backup-${{ github.run_id }}
+          path: public_html-backup.tar.gz
+          retention-days: 90
       - name: Upload to Hostinger (public_html)
+        id: upload1
+        if: steps.gate.outputs.enabled == 'true'
+        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -89,8 +139,22 @@ jobs:
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
           port: ${{ vars.FTP_PORT || 21 }}
           local-dir: ./dist/
-          server-dir: ${{ vars.PRODUCTION_DIR }}
+          server-dir: ${{ vars.PRODUCTION_DIR || './' }}
+          exclude: |
+            **/build-info.json
+      - name: Upload to Hostinger (retry after a dropped connection)
+        if: steps.gate.outputs.enabled == 'true' && steps.upload1.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          port: ${{ vars.FTP_PORT || 21 }}
+          local-dir: ./dist/
+          server-dir: ${{ vars.PRODUCTION_DIR || './' }}
           exclude: |
             **/build-info.json
       - name: Verify the public site is online
+        if: steps.gate.outputs.enabled == 'true'
         run: node scripts/smoke.mjs "https://gomezleon.com"
