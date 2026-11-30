@@ -35,15 +35,20 @@ Registro de las discrepancias encontradas en la exportación de gomezleon.com (2
 | G | Sellos | "We do not provide sealed or stamped drawings." | Bajo White-label |
 | H | Textos | Linda Editorial Package v01 | Textos de la página |
 
+## Resueltas — 30 nov 2026 (tarde)
+
+- **Allegra Bistro:** Valeria delegó la decisión en Websi. Se presenta como experiencia previa de Valeria (mismo cliente que Courtyard, OYDECA), con `attribution` en la ficha. Insights y la descripción de Portfolio quedan alineados.
+- **Restaurante del portafolio (pág. 5):** crédito "Private client · With Arch. Susana Muchacho".
+- **Imágenes de Studio Support:** sustituidas por los originales de la carpeta Services de Drive. El board de Bathroom 2 se recortó para quitar el nombre del proyecto.
+
 ## Abiertas
 
-- **Imagen del restaurante (portafolio pág. 5):** falta proyecto y crédito. No se usa en la web hasta confirmarlo.
-- **Allegra Bistro:** mismo cliente que Courtyard (OYDECA). Confirmar si se presenta como proyecto del estudio o como experiencia previa.
-- **PDF del portafolio:** la versión v03 dice "Valeria León" e "Immediate availability for December 2026". Sustituir `src/assets/docs/gomezleon-studio-support-portfolio.pdf` por la versión corregida de Nora antes de publicar.
-- **Imágenes en alta resolución:** las de Studio Support salen del PDF (580–1448 px). Sustituir por los originales cuando estén disponibles.
-
-- **Rol en Rosemurgy Residence:** cuando Valeria lo confirme, añadir `"role"` en `content/projects.json`. La ficha muestra la fila automáticamente.
-- **Username de Facebook:** se cambia desde la Página en un computador (Configuración → Información de la página → Username). Si es un perfil personal, se cambia en el Centro de cuentas → Perfiles → Username. Después, enviar la nueva URL a Websi.
+- **Render del restaurante:** muestra el rótulo de una marca comercial. No se publica en la web mientras el crédito sea "Private client".
+- **Planos y secciones de restaurante (S01, capacidad técnica):** si son del mismo restaurante, añadir el crédito "Private client · With Arch. Susana Muchacho".
+- **PDF del portafolio:** la versión corregida (Valeria Leon, "December 2026 availability") pesa más de 10 MB y no se puede descargar desde Drive con el conector. Sustituir `src/assets/docs/gomezleon-studio-support-portfolio.pdf` cuando llegue adjunta.
+- **Cocina (S03):** solo existe en baja resolución (579 px). Sustituir por el original.
+- **Rol en Rosemurgy Residence:** cuando Valeria lo confirme, añadir `"role"` en `content/projects.json`.
+- **Username de Facebook:** cuando cambie, actualizar `content/site.json` y `src/pages/contact.html`.
 - **Imágenes del portfolio sin texto incrustado:** sustituir cuando existan.
 
 ## Elementos retirados de la versión anterior
