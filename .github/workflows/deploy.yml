@@ -48,32 +48,20 @@ jobs:
           node scripts/build.mjs --env=staging
           node scripts/check.mjs dist
       - name: Upload to Hostinger (staging folder)
-        id: upload1
-        continue-on-error: true
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
-          port: ${{ vars.FTP_PORT || 21 }}
-          local-dir: ./dist/
-          server-dir: ${{ vars.STAGING_DIR }}
-          exclude: |
-            **/build-info.json
-      - name: Upload to Hostinger (retry after a dropped connection)
-        if: steps.upload1.outcome == 'failure'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
-          port: ${{ vars.FTP_PORT || 21 }}
-          local-dir: ./dist/
-          server-dir: ${{ vars.STAGING_DIR }}
-          exclude: |
-            **/build-info.json
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          command -v lftp >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null)
+          scripts/deploy-ftp.sh ./dist "${{ vars.STAGING_DIR }}"
+      - name: List the FTP root (names only, diagnostic)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ftp:ssl-force true; set ssl:verify-certificate no; set net:max-retries 5; pwd; cls -1a ./; quit" || true
       - name: Verify staging is online
         run: node scripts/smoke.mjs "${{ vars.STAGING_URL }}"
 
@@ -115,10 +103,11 @@ jobs:
           mkdir -p backup
           lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "
             set ftp:ssl-allow true; set ssl:verify-certificate no;
-            set net:max-retries 5; set net:reconnect-interval-base 5; set net:timeout 30;
+            set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 8; set net:reconnect-interval-base 5; set net:timeout 40; set cmd:fail-exit true;
             mirror --parallel=4 --exclude-glob preview/ --exclude-glob .ftp-deploy-sync-state.json '$REMOTE_DIR' backup/;
             quit"
           echo "Backed up $(find backup -type f | wc -l) files ($(du -sh backup | cut -f1))"
+          echo "Top level of the backup:"; ls -la backup
           tar -czf public_html-backup.tar.gz -C backup .
       - name: Store the backup (90 days)
         if: steps.gate.outputs.enabled == 'true'
@@ -128,33 +117,14 @@ jobs:
           path: public_html-backup.tar.gz
           retention-days: 90
       - name: Upload to Hostinger (public_html)
-        id: upload1
         if: steps.gate.outputs.enabled == 'true'
-        continue-on-error: true
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
-          port: ${{ vars.FTP_PORT || 21 }}
-          local-dir: ./dist/
-          server-dir: ${{ vars.PRODUCTION_DIR || './' }}
-          exclude: |
-            **/build-info.json
-      - name: Upload to Hostinger (retry after a dropped connection)
-        if: steps.gate.outputs.enabled == 'true' && steps.upload1.outcome == 'failure'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
-          port: ${{ vars.FTP_PORT || 21 }}
-          local-dir: ./dist/
-          server-dir: ${{ vars.PRODUCTION_DIR || './' }}
-          exclude: |
-            **/build-info.json
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          command -v lftp >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null)
+          scripts/deploy-ftp.sh ./dist "${{ vars.PRODUCTION_DIR || './' }}"
       - name: Verify the public site is online
         if: steps.gate.outputs.enabled == 'true'
         run: node scripts/smoke.mjs "https://gomezleon.com"
