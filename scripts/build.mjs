@@ -279,8 +279,7 @@ function layout(meta, body) {
   const canonical = `${site.url}${meta.path}`;
   const ogImage = meta.ogImage ? `${site.url}/assets/img/${meta.ogImage}` : `${site.url}/assets/brand/og-default.jpg`;
   const robots = ENV === "production" && !meta.noindex ? "index, follow" : "noindex, nofollow";
-  const banner = ENV !== "production"
-    ? `<div class="env-banner">${ENV === "preview" ? "Preview" : "Staging"} — not the public site. Drafts are marked and stay unpublished until approved.</div>` : "";
+  const banner = ""; // Valeria (30 Nov 2026): no environment banner. Staging stays noindex via meta robots, X-Robots-Tag and robots.txt.
   return `<!DOCTYPE html>
 <html lang="en">
 <head>

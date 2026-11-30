@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-30 — v1.1.4 (Studio Support aprobada)
+
+- Valeria aprobó **Studio Support & Design Partnerships**: la página pasa a `published`. Aparece en el footer, en Services y en el sitemap. URL: `https://gomezleon.com/studio-support/`.
+- Se retira la franja "Preview — not the public site" de la vista previa y de staging, a petición de Valeria. Staging sigue con `noindex` (meta robots, cabecera X-Robots-Tag y robots.txt).
+- Crédito de los detalles de carpintería: Allegra Bistro; jardinera del lobby de Courtyard by Marriott Aruba. Ambos como experiencia previa de Valeria.
+
 ## 2026-11-30 — v1.1.0 (Review: Studio Support en borrador)
 
 Nueva sección **Studio Support & Design Partnerships** (`/studio-support/`), en borrador hasta la aprobación de Valeria. Origen: Master Brief de diciembre 2026, textos de Linda (Editorial Package v01, aprobado por el Creative Director) y mini portafolio B2B v03.

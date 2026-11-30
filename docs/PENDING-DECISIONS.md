@@ -48,10 +48,11 @@ Registro de las discrepancias encontradas en la exportación de gomezleon.com (2
 - **PDF del portafolio:** versión corregida y comprimida de Valeria (937 KB) en `src/assets/docs/`. Menciona "December 2026 availability": sustituir en enero por una versión sin fecha.
 - **Cocina (S02):** original en alta resolución. Pasa a S02; el alzado de carpintería se muestra en Capacidad técnica.
 - **Rol en Rosemurgy Residence:** "Project Manager, Robert Rionda Interiors".
+- **Detalles de carpintería:** Allegra Bistro; la jardinera es del lobby de Courtyard by Marriott Aruba. Crédito como experiencia previa.
+- **Studio Support:** aprobada por Valeria y publicada en `main`.
 
 ## Abiertas
 
-- **Detalles de carpintería (Millwork detail):** confirmar proyecto y crédito.
 - **PDF del portafolio en enero:** versión sin fecha.
 - **Username de Facebook:** cuando cambie, actualizar `content/site.json` y `src/pages/contact.html`.
 - **Imágenes del portfolio sin texto incrustado:** sustituir cuando existan.
