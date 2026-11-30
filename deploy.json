@@ -1,7 +1,6 @@
 {
   "_about": "Interruptor del sitio público. production=true: cada cambio aprobado e integrado en main se publica también en gomezleon.com (después de staging). Lo cambia Websi solo con la aprobación de Valeria en el chat. Para pausar el dominio público, pon false.",
-  "production": false,
+  "production": true,
   "approvedBy": "Valeria Leon",
-  "approvedOn": "2026-11-30",
-  "_pause": "Pausado el 30 nov 2026: el primer envío a producción se cortó (FTPS) antes de subir archivos. Se reactiva tras probar el nuevo método de subida en staging."
+  "approvedOn": "2026-11-30"
 }
