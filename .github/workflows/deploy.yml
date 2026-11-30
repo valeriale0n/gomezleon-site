@@ -30,16 +30,17 @@ permissions:
 
 jobs:
   staging:
-    if: github.event_name == 'push' || inputs.target == 'staging'
+    # Se omite (sin error) mientras el sitio de prueba no esté configurado: falta la variable STAGING_URL.
+    if: (github.event_name == 'push' || inputs.target == 'staging') && vars.STAGING_URL != ''
     runs-on: ubuntu-latest
     environment:
       name: staging
       url: ${{ vars.STAGING_URL }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ inputs.ref || github.sha }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Build (staging = noindex)
@@ -69,10 +70,10 @@ jobs:
       name: production
       url: https://gomezleon.com
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ inputs.ref || github.sha }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Build (production)
