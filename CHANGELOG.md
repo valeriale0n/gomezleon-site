@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-30 — v1.2.0 Publicación en gomezleon.com
+
+- Valeria aprobó publicar en el dominio público. Interruptor en `deploy.json`.
+- Respaldo automático de `public_html` antes de cada publicación en producción (artefacto de 90 días).
+- Reintento automático si la conexión FTP se corta (staging y producción).
+- La verificación posterior incluye `/studio-support/`.
+
 ## 2026-11-30 — CI
 
 - El despliegue a staging se omite sin marcar error mientras falte la variable `STAGING_URL` en GitHub.

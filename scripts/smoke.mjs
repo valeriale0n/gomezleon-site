@@ -3,7 +3,7 @@
 // Confirms every public route answers 200 and contains the expected page title.
 const base = (process.argv[2] || "").replace(/\/$/, "");
 if (!base) { console.error("Usage: node scripts/smoke.mjs <base-url>"); process.exit(2); }
-const routes = { "/": "Gomez Leon", "/hospitality/": "Hospitality", "/portfolio/": "Portfolio", "/services/": "Services", "/about/": "About", "/contact/": "Contact", "/insights/": "Insights" };
+const routes = { "/": "Gomez Leon", "/hospitality/": "Hospitality", "/portfolio/": "Portfolio", "/services/": "Services", "/about/": "About", "/contact/": "Contact", "/insights/": "Insights", "/studio-support/": "Studio Support" };
 let failed = 0;
 for (const [route, expect] of Object.entries(routes)) {
   let ok = false, status = 0;

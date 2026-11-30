@@ -1,5 +1,13 @@
 # Despliegue en Hostinger
 
+> **Estado (30 nov 2026):** staging en `https://preview.gomezleon.com` y producción en `https://gomezleon.com`, ambos automáticos al integrar en `main`.
+> - El interruptor del dominio público es `deploy.json` (`"production": true`). Websi lo cambia solo con la aprobación de Valeria en el chat. La variable `PRODUCTION_ENABLED` ya no se usa.
+> - Antes de cada publicación en producción, el workflow descarga una copia de `public_html` (sin `preview/`) y la guarda 90 días como artefacto `public_html-backup-<run>` en GitHub Actions. Incluye `wp-config.php`: el repositorio debe seguir siendo privado.
+> - WordPress no se borra ni se mueve: sus archivos siguen en `public_html`, pero el nuevo `.htaccess` sirve `index.html` primero y bloquea `wp-admin`, `wp-login.php`, `xmlrpc.php` y `wp-json`.
+> - **Volver a WordPress:** descarga el artefacto de respaldo de la primera publicación (30 nov 2026), restaura su `.htaccess` en `public_html` y borra `index.html`. La base de datos no se modifica.
+> - Si un envío por FTP se corta, el workflow lo reintenta una vez automáticamente.
+
+
 ## Resumen
 
 | Entorno | Cuándo se actualiza | Indexación | Estado |
