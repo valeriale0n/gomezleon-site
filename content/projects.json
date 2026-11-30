@@ -42,7 +42,8 @@
           "image": "courtyard-highlights",
           "caption": "Project highlights"
         }
-      ]
+      ],
+      "attribution": "Prior professional experience of Valeria Leon as Senior Project Architect, before founding Gomez Leon Design & Build"
     },
     {
       "slug": "allegra-bistro",
@@ -69,7 +70,8 @@
           "image": "allegra-dining",
           "caption": "The dining room"
         }
-      ]
+      ],
+      "attribution": "Prior professional experience of Valeria Leon as Lead Architect & Interior Designer, before founding Gomez Leon Design & Build"
     },
     {
       "slug": "the-hudson-south-beach",
@@ -175,7 +177,7 @@
       "location": "Boca Raton, FL",
       "type": "Residential interior",
       "summary": "A contemporary residential interior designed around warm natural materials, custom millwork, and layered lighting to create a refined yet inviting living environment.",
-      "role": "",
+      "role": "Project Manager, Robert Rionda Interiors",
       "client": "With Robert Rionda Interiors",
       "scope": "Furniture plan, lighting RCPs and custom fireplace detail",
       "cover": "rosemurgy-family-room",

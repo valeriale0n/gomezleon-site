@@ -139,6 +139,58 @@
       "widths": [800, 1600],
       "alt": "Rosemurgy Residence dining room, bedroom, and living room renders",
       "legacy": "2026/07/rosemurgy-residence-living.webp"
+    },
+    "ss-lounge": {
+      "source": "external:Drive · Services/furniture selection instaled.png",
+      "widths": [800, 1448],
+      "alt": "Warm residential lounge with a wood-slat ceiling, linear pendants and deep sectional seating",
+      "credit": "With Robert Rionda Interiors"
+    },
+    "ss-floor-plan": {
+      "source": "external:Drive · Services/Floorplan.png",
+      "widths": [800, 1600],
+      "alt": "AutoCAD floor plan with room layout and area schedule",
+      "credit": "Montaditos Restaurant · In collaboration with Arch. Susana Muchacho"
+    },
+    "ss-sections": {
+      "source": "external:Drive · Services/sections.png",
+      "widths": [800, 1600],
+      "alt": "Restaurant cross-section and lengthwise sections showing interior elevations",
+      "credit": "Allegra Bistro · Prior professional experience of Valeria Leon"
+    },
+    "ss-cabinetry": {
+      "source": "external:Drive · Services/millwork.png",
+      "widths": [800, 1600],
+      "alt": "Cabinetry elevation, side elevation and floor plan with dimensions"
+    },
+    "ss-millwork": {
+      "source": "external:Drive · Services/Millwork detail.png",
+      "widths": [800, 1600],
+      "alt": "Custom millwork details: enlarged plan, sections, focal table and booth seating",
+      "credit": "Allegra Bistro; planter: Courtyard by Marriott Aruba lobby · Prior professional experience of Valeria Leon"
+    },
+    "ss-kitchen": {
+      "source": "external:Drive · Warm Modern Kitchen with Island Seating.png",
+      "widths": [800, 1447],
+      "alt": "Kitchen visualization with light wood cabinetry, a waterfall island and three pendant lights",
+      "credit": "Private client"
+    },
+    "ss-concept-board": {
+      "source": "external:Drive · Services/mood board.png",
+      "widths": [800, 1448],
+      "alt": "Concept board with coastal photography, rattan, sage tile and natural material samples"
+    },
+    "ss-bathroom-board": {
+      "source": "external:Drive · Services/FFE Bathroom 2 · 1.png (cropped: header with project name removed)",
+      "widths": [800, 1600],
+      "alt": "Procurement board for a bathroom with selected art, hardware, shower curtain and accessories",
+      "credit": "Private client"
+    },
+    "ss-restaurant": {
+      "source": "external:Drive · Services/render inteiror comercial.png",
+      "widths": [800, 1537],
+      "alt": "Restaurant interior visualization with backlit wall niches, a suspended glass rack over the bar and wood dining tables",
+      "credit": "Montaditos Restaurant · In collaboration with Arch. Susana Muchacho"
     }
   }
 }

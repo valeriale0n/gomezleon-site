@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-11-30 — v1.1.4 (Studio Support aprobada)
+
+- Valeria aprobó **Studio Support & Design Partnerships**: la página pasa a `published`. Aparece en el footer, en Services y en el sitemap. URL: `https://gomezleon.com/studio-support/`.
+- Se retira la franja "Preview — not the public site" de la vista previa y de staging, a petición de Valeria. Staging sigue con `noindex` (meta robots, cabecera X-Robots-Tag y robots.txt).
+- Crédito de los detalles de carpintería: Allegra Bistro; jardinera del lobby de Courtyard by Marriott Aruba. Ambos como experiencia previa de Valeria.
+
+## 2026-11-30 — v1.1.0 (Review: Studio Support en borrador)
+
+Nueva sección **Studio Support & Design Partnerships** (`/studio-support/`), en borrador hasta la aprobación de Valeria. Origen: Master Brief de diciembre 2026, textos de Linda (Editorial Package v01, aprobado por el Creative Director) y mini portafolio B2B v03.
+
+- Página con hero, 5 servicios (S01–S05) con imagen real, capacidad técnica, modelos de colaboración, white-label, perfil de Valeria, "How it starts" y formulario.
+- Formulario B2B: empresa, tipo de empresa, servicios S01–S05, tiempos y detalles. Llega a info@gomezleon.com con el asunto `[Studio Support]` y se guarda en `forms-data/studio-support.csv`. El formulario general no cambia.
+- PDF del portafolio optimizado para descarga (de 11.6 MB a 1.8 MB).
+- Las páginas admiten `"status": "draft"`: solo se generan en la vista previa, con aviso y `noindex`, y quedan fuera del sitemap.
+- El enlace del footer y el bloque de Services hacia Studio Support aparecen solo cuando la página está publicada.
+- Créditos en los pies de imagen desde `content/images.json` (`credit`).
+
+Decisiones de Valeria del 30 nov:
+- Courtyard by Marriott Aruba se presenta como experiencia previa de Valeria como Senior Project Architect, antes de fundar el estudio (Home, Hospitality, Insights y ficha del proyecto). Reemplaza la decisión 4 del 23 nov.
+- About: Cornell Hotel Planning & Design Certificate.
+
 ## 2026-11-23 — v1.0.1 (Review)
 
 Decisiones de Valeria aplicadas (ver docs/PENDING-DECISIONS.md):

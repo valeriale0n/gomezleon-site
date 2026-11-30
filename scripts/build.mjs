@@ -29,6 +29,14 @@ const imageSizes = readJSON("content/image-sizes.json");
 const allProjects = readJSON("content/projects.json").projects;
 const projects = allProjects.filter((p) => p.status === "published" || (SHOW_DRAFTS && p.status === "draft"));
 
+/* Pages with "status": "draft" in their header are only built in preview (or with --drafts). */
+const pageVisible = Object.fromEntries(fs.readdirSync(path.join(ROOT, "src/pages")).filter((f) => f.endsWith(".html")).map((f) => {
+  const m = read(`src/pages/${f}`).match(/^<!--\s*(\{[\s\S]*?\})\s*-->/);
+  const meta = m ? JSON.parse(m[1]) : {};
+  return [meta.path, meta.status !== "draft" || SHOW_DRAFTS];
+}));
+const STUDIO_PATH = "/studio-support/";
+
 const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /* ---------- front matter ---------- */
@@ -68,6 +76,12 @@ function img(slug, o = {}) {
 const largestFile = (slug) => `${slug}-${Math.max(...images[slug].widths.map((w) => Math.min(w, imageSizes[slug].w)))}.webp`;
 const sectorLabel = (s) => ({ hospitality: "Hospitality", residential: "Residential", commercial: "Commercial" }[s] || s);
 
+function figure(slug, o = {}) {
+  const credit = images[slug] && images[slug].credit;
+  const cap = [o.caption, credit].filter(Boolean).map(esc).join(" · ");
+  return `<figure class="${o.class || "ss-figure"}">${img(slug, o)}${cap ? `<figcaption>${cap}</figcaption>` : ""}</figure>`;
+}
+
 function projectCard(p, o = {}) {
   const draft = p.status === "draft" ? ' <span class="badge badge-draft">Draft</span>' : "";
   return `<article class="project-card reveal" data-sector="${p.sector}">
@@ -77,6 +91,7 @@ function projectCard(p, o = {}) {
     <h3>${esc(p.title)}</h3>
     ${o.compact ? "" : `<p>${esc(p.summary)}</p>`}
     ${p.role ? `<p class="role">${esc(p.role)}</p>` : ""}
+    ${p.attribution ? `<p class="role">${esc(p.attribution)}</p>` : ""}
   </a>
 </article>`;
 }
@@ -135,6 +150,58 @@ function contactForm() {
 </form>`;
 }
 
+const STUDIO_SERVICES = [
+  ["S01", "Technical Design & Drafting"],
+  ["S02", "Kitchen, Cabinetry & Millwork"],
+  ["S03", "3D Modeling & Visualization"],
+  ["S04", "Interior Design & Design Development"],
+  ["S05", "Procurement & Project Support"],
+];
+const STUDIO_COMPANY_TYPES = ["Architecture firm", "Interior design studio", "Kitchen & cabinetry", "Showroom", "Manufacturer", "Contractor", "Other"];
+
+function studioForm() {
+  return `<form class="form" method="post" action="/contact.php" data-contact data-success="Thank you. We will reply within one business day."${ENV === "preview" ? ' data-preview="true"' : ""} novalidate>
+  <input type="hidden" name="form_type" value="studio-support">
+  <h2 id="form">Tell us what your team needs.</h2>
+  <div class="field-row">
+    <div class="field"><label for="s-name">Name</label><input id="s-name" type="text" name="name" autocomplete="name" required maxlength="120"></div>
+    <div class="field"><label for="s-company">Company</label><input id="s-company" type="text" name="company" autocomplete="organization" required maxlength="160"></div>
+  </div>
+  <div class="field-row">
+    <div class="field"><label for="s-email">Email</label><input id="s-email" type="email" name="email" autocomplete="email" required maxlength="160"></div>
+    <div class="field"><label for="s-phone">Phone <span class="hint">(optional)</span></label><input id="s-phone" type="tel" name="phone" autocomplete="tel" maxlength="40"></div>
+  </div>
+  <div class="field"><label for="s-type">Company type</label><select id="s-type" name="company_type" required>
+    <option value="" selected disabled>Select one</option>
+    ${STUDIO_COMPANY_TYPES.map((t) => `<option>${esc(t)}</option>`).join("\n    ")}
+  </select></div>
+  <fieldset class="field">
+    <legend>Service needed <span class="hint">(select all that apply)</span></legend>
+    <div class="choices choices-services">
+      ${STUDIO_SERVICES.map(([c, t]) => `<label class="choice"><input type="checkbox" name="services[]" value="${c} ${esc(t)}"><span><strong>${c}</strong> ${esc(t)}</span></label>`).join("\n      ")}
+    </div>
+  </fieldset>
+  <div class="field"><label for="s-timing">Estimated timing</label><input id="s-timing" type="text" name="timing" maxlength="160" placeholder="Start date, deadline or hours per week"></div>
+  <div class="field"><label for="s-message">Project details</label><textarea id="s-message" name="message" required maxlength="5000" placeholder="The project, the scope you need covered and the standards or software you work with."></textarea></div>
+  <div class="hp-field" aria-hidden="true"><label for="s-website">Website</label><input id="s-website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
+  <input type="hidden" name="started" value="">
+  <button class="btn" type="submit">Send</button>
+  <div class="form-status" role="status" aria-live="polite"></div>
+  <p class="form-note">Your details are used only to respond to your inquiry.</p>
+</form>`;
+}
+
+function studioBand() {
+  return `<section class="section-tight">
+  <div class="wrap">
+    <div class="studio-band reveal">
+      <div><p class="eyebrow">For studios &amp; industry partners</p><h2>Studio Support &amp; Design Partnerships</h2><p>Technical and creative support for architecture firms, interior design studios, manufacturers and industry partners, including white-label work under your standards.</p></div>
+      <div class="actions"><a class="btn btn-ghost" href="${STUDIO_PATH}">Studio Support</a></div>
+    </div>
+  </div>
+</section>`;
+}
+
 function renderTokens(html, ctx = {}) {
   return html.replace(/\{\{\s*([\w.-]+)([^}]*)\}\}/g, (all, name, rest) => {
     const a = attrs(rest.trim());
@@ -142,6 +209,9 @@ function renderTokens(html, ctx = {}) {
     if (name === "projects") return projectsComponent(a);
     if (name === "insights") return insightsComponent(a);
     if (name === "contact-form") return contactForm();
+    if (name === "studio-form") return studioForm();
+    if (name === "studio-support-band") return pageVisible[STUDIO_PATH] ? studioBand() : "";
+    if (name === "figure") { const [slug] = rest.trim().split(/\s+/); return figure(slug, a); }
     if (name.startsWith("site.")) return esc(site[name.slice(5)]);
     if (name.startsWith("ctx.")) return ctx[name.slice(4)] ?? "";
     throw new Error(`Unknown token {{${name}}}`);
@@ -173,7 +243,7 @@ function footer() {
         <p>A Miami design-build studio for hospitality and select residential projects — interior design, construction documentation and delivery across South Florida and the Caribbean.</p>
       </div>
       <div><h2>Studio</h2><ul>
-        <li><a href="/hospitality/">Hospitality</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/services/">Services</a></li><li><a href="/about/">About</a></li><li><a href="/insights/">Insights</a></li></ul></div>
+        <li><a href="/hospitality/">Hospitality</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/services/">Services</a></li><li><a href="/about/">About</a></li><li><a href="/insights/">Insights</a></li>${pageVisible[STUDIO_PATH] ? `<li><a href="${STUDIO_PATH}">Studio Support</a></li>` : ""}</ul></div>
       <div><h2>Contact</h2><ul>
         <li><a href="mailto:${site.email}">${site.email}</a></li><li><a href="tel:${site.phoneHref}">${site.phone}</a></li><li>${esc(site.location)}</li><li><a href="/contact/">Begin your project</a></li></ul></div>
       <div><h2>Follow</h2><ul>${site.social.map((s) => `<li><a href="${s.url}" rel="noopener" target="_blank">${s.label}</a></li>`).join("")}</ul></div>
@@ -209,8 +279,7 @@ function layout(meta, body) {
   const canonical = `${site.url}${meta.path}`;
   const ogImage = meta.ogImage ? `${site.url}/assets/img/${meta.ogImage}` : `${site.url}/assets/brand/og-default.jpg`;
   const robots = ENV === "production" && !meta.noindex ? "index, follow" : "noindex, nofollow";
-  const banner = ENV !== "production"
-    ? `<div class="env-banner">${ENV === "preview" ? "Preview" : "Staging"} — not the public site. Drafts are marked and stay unpublished until approved.</div>` : "";
+  const banner = ""; // Valeria (30 Nov 2026): no environment banner. Staging stays noindex via meta robots, X-Robots-Tag and robots.txt.
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -240,6 +309,7 @@ ${jsonLd(meta)}
 ${banner}
 ${header(meta.nav || meta.path)}
 <main id="main">
+${meta.status === "draft" ? `<div class="wrap"><div class="draft-banner" style="margin-top:1.5rem"><strong>Draft — not published.</strong> ${esc(meta.draftNote || "Pending approval.")}</div></div>` : ""}
 ${body}
 </main>
 ${footer()}
@@ -265,6 +335,7 @@ function projectPage(p, i, list) {
       <p class="lead">${esc(p.summary)}</p>
     </div>
     <dl class="project-facts">
+      ${p.attribution ? `<div><dt>Context</dt><dd>${esc(p.attribution)}</dd></div>` : ""}
       ${p.role ? `<div><dt>Role</dt><dd>${esc(p.role)}</dd></div>` : ""}
       <div><dt>${/^with /i.test(p.client) ? "Credit" : "Client"}</dt><dd>${esc(p.client)}</dd></div>
       <div><dt>Scope</dt><dd>${esc(p.scope)}</dd></div>
@@ -368,11 +439,17 @@ function copyDir(src, dst) {
 
 fs.rmSync(OUT, { recursive: true, force: true });
 const built = [];
+const draftPages = [];
 copyDir(path.join(ROOT, "src/assets"), path.join(OUT, "assets"));
 fs.copyFileSync(path.join(ROOT, "src/assets/brand/favicon.ico"), path.join(OUT, "favicon.ico"));
 
 for (const f of fs.readdirSync(path.join(ROOT, "src/pages")).filter((f) => f.endsWith(".html"))) {
   const { meta, body } = parsePage(read(`src/pages/${f}`), f);
+  if (meta.status === "draft" && !SHOW_DRAFTS) continue;
+  if (meta.status === "draft") {
+    meta.noindex = true;
+    draftPages.push(meta.path);
+  }
   if (meta.path === "/404/") {
     fs.writeFileSync(path.join(OUT, "404.html"), layout({ ...meta, noindex: true }, renderTokens(body)).replace(/(href|src|action)="\/(?!\/)/g, '$1="/'));
     continue;
@@ -405,6 +482,7 @@ if (ENV !== "preview") {
   const indexable = built.filter((p) => {
     const pr = allProjects.find((x) => `/portfolio/${x.slug}/` === p); if (pr && pr.status !== "published") return false;
     const ins = insights.find((x) => `/insights/${x.slug}/` === p); if (ins && ins.status !== "published") return false;
+    if (draftPages.includes(p)) return false;
     return true;
   });
   fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `  <url><loc>${site.url}${p}</loc><lastmod>${BUILD_ID.slice(0, 10)}</lastmod></url>`).join("\n")}\n</urlset>\n`);

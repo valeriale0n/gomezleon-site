@@ -2,7 +2,7 @@
 
 ## Borradores
 
-Proyectos y artículos tienen un campo `status`:
+Proyectos, artículos y páginas (`src/pages/*.html`, en la cabecera JSON) tienen un campo `status`:
 
 - `"draft"`: aparece en la vista previa (`npm run preview` y artefacto de PR) con la etiqueta **Draft** y un aviso amarillo. No aparece en el sitio de prueba ni en el dominio público, y queda fuera del sitemap.
 - `"published"`: aparece en todas las versiones.
