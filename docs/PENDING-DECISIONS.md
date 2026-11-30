@@ -51,7 +51,15 @@ Registro de las discrepancias encontradas en la exportación de gomezleon.com (2
 - **Detalles de carpintería:** Allegra Bistro; la jardinera es del lobby de Courtyard by Marriott Aruba. Crédito como experiencia previa.
 - **Studio Support:** aprobada por Valeria y publicada en `main`.
 
+## Publicación — 30 nov 2026
+
+- **gomezleon.com publicado** con aprobación de Valeria. Las 8 rutas responden (incluida `/studio-support/`). Staging en `preview.gomezleon.com`.
+- Antes de publicar, `public_html` tenía la versión de prueba subida a mano el 23 nov (no WordPress). Respaldo guardado como artefacto de GitHub Actions (90 días).
+- Desde ahora, cada cambio aprobado e integrado en `main` se publica en staging y en gomezleon.com.
+
 ## Abiertas
+
+- **Google Search Console:** enviar `https://gomezleon.com/sitemap.xml`. La versión anterior bloqueaba buscadores (`noindex`).
 
 - **PDF del portafolio en enero:** versión sin fecha.
 - **Username de Facebook:** cuando cambie, actualizar `content/site.json` y `src/pages/contact.html`.
