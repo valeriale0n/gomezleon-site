@@ -1,0 +1,91 @@
+# Gomez Leon — Hostinger (LiteSpeed/Apache) rules. Generated into dist/.htaccess by scripts/build.mjs.
+# Edit this template, not dist/.htaccess.
+
+Options -Indexes
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# Force HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# Force www -> apex (gomezleon.com)
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
+# Redirects kept from the WordPress "Redirection" plugin
+RewriteRule ^about-2/?$ /about/ [R=301,L]
+RewriteRule ^services-2/?$ /services/ [R=301,L]
+RewriteRule ^contact-2/?$ /contact/ [R=301,L]
+# WordPress internal slug of the home page
+RewriteRule ^home-2/?$ / [R=301,L]
+
+# Old WordPress endpoints
+RewriteRule ^feed/?$ /insights/ [R=301,L]
+RewriteRule ^(wp-admin|wp-login\.php|xmlrpc\.php|wp-json) - [G,L]
+
+# Old image URLs that were published or shared (wp-content/uploads -> /assets/img)
+RewriteRule ^wp-content/uploads/2026/07/gomez_leon_logo_white_transparent(-scaled)?\.png$ /assets/brand/og-default.jpg [R=301,L]
+RewriteRule ^wp-content/uploads/2026/07/chatgpt-image-22-feb-2026-13_59_04\.webp$ /assets/img/material-swatches-hand-1024.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/07/chatgpt-image-22-feb-2026-14_01_19\.webp$ /assets/img/coordination-desk-1024.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/07/chatgpt-image-22-feb-2026-14_02_26\.webp$ /assets/img/construction-framing-1024.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/07/chatgpt-image-8-mar-2026-19_23_10\.webp$ /assets/img/founder-valeria-800.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/07/chatgpt-image-8-mar-2026-19_53_39\.webp$ /assets/img/materials-table-1024.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/07/chatgpt-image-15-mar-2026-17_21_24\.webp$ /assets/img/studio-materials-1536.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/07/chatgpt-image-15-mar-2026-17_44_53-2\.webp$ /assets/img/marble-wood-detail-1536.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/07/chatgpt-image-8-mar-2026-20_09_05\.webp$ /assets/img/texture-olive-1536.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/07/2-3\.webp$ /assets/img/courtyard-entrance-1080.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/07/4\.webp$ /assets/img/courtyard-guest-room-1080.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/07/6\.webp$ /assets/img/courtyard-highlights-1080.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/07/4-2\.webp$ /assets/img/allegra-dining-1080.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/07/3\.webp$ /assets/img/hudson-guest-room-1080.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/07/2-2\.webp$ /assets/img/hudson-concept-1080.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/07/2-5\.webp$ /assets/img/harrison-kitchen-1080.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/07/collins-apartment-living-study\.webp$ /assets/img/collins-living-study-1600.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/07/collins-apartment-documentation\.webp$ /assets/img/collins-documentation-1600.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/07/rosemurgy-residence-family-room\.webp$ /assets/img/rosemurgy-family-room-1600.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2026/07/rosemurgy-residence-living\.webp$ /assets/img/rosemurgy-living-1600.webp [R=301,L]
+
+# Clean URLs: /about -> /about/
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ /$1/ [R=301,L]
+</IfModule>
+
+# Private form log folder
+<IfModule mod_rewrite.c>
+RewriteRule ^forms-data/ - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+<FilesMatch "\.(webp|png|jpg|jpeg|svg|ico|woff2)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.(css|js)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+<FilesMatch "\.(html|xml|txt|json)$">
+Header set Cache-Control "public, max-age=300, must-revalidate"
+</FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/xml application/xml text/plain
+</IfModule>
+
+<Files "build-info.json">
+Require all denied
+</Files>
