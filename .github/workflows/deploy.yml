@@ -1,9 +1,9 @@
-# Deploys approved changes.
-#  - Every merge to main (an approved pull request) deploys automatically to STAGING on Hostinger.
-#  - PRODUCTION (the public domain) is a separate job that only runs when:
-#      1. the repository variable PRODUCTION_ENABLED is "true"  (set only after Valeria approves the domain switch), and
-#      2. a required reviewer approves the "production" environment in GitHub.
-#  - Rollback: re-run this workflow manually with an older commit SHA or tag in "ref".
+# Publishes gomezleon.com (Hostinger, plan Premium activo desde 10 dic 2026).
+#  - Cada merge/push a main compila el sitio y actualiza la rama `hostinger-deploy`.
+#  - Hostinger (hPanel → Advanced → GIT) tiene auto-deploy sobre `hostinger-deploy`:
+#    en cuanto la rama cambia, copia los archivos a public_html.
+#  - El interruptor del dominio público sigue en deploy.json (production: true/false).
+#  - Volver atrás: ejecuta este workflow a mano con un commit SHA o tag en "ref".
 name: Deploy
 
 on:
@@ -15,60 +15,16 @@ on:
         description: "Commit SHA or tag to deploy (blank = latest main). Use this to roll back."
         required: false
         default: ""
-      target:
-        description: "Where to deploy"
-        type: choice
-        options: [staging, production]
-        default: staging
 
 concurrency:
-  group: deploy-${{ github.ref }}
+  group: deploy-production
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  staging:
-    # Se omite (sin error) mientras el sitio de prueba no esté configurado: falta la variable STAGING_URL.
-    if: (github.event_name == 'push' || inputs.target == 'staging') && vars.STAGING_URL != ''
-    runs-on: ubuntu-latest
-    environment:
-      name: staging
-      url: ${{ vars.STAGING_URL }}
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          ref: ${{ inputs.ref || github.sha }}
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-      - name: Build (staging = noindex)
-        run: |
-          node scripts/build.mjs --env=staging
-          node scripts/check.mjs dist
-      - name: Upload to Hostinger (staging folder)
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: |
-          command -v lftp >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null)
-          scripts/deploy-ftp.sh ./dist "${{ vars.STAGING_DIR }}"
-      - name: List the FTP root (names only, diagnostic)
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: |
-          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "set ftp:ssl-force true; set ssl:verify-certificate no; set net:max-retries 5; pwd; cls -1a ./; quit" || true
-      - name: Verify staging is online
-        run: node scripts/smoke.mjs "${{ vars.STAGING_URL }}"
-
   production:
-    # El interruptor vive en deploy.json (production: true/false), aprobado por Valeria en el chat.
-    if: ${{ !cancelled() && (needs.staging.result == 'success' || needs.staging.result == 'skipped') && (github.event_name == 'push' || inputs.target == 'production') }}
-    needs: [staging]
     runs-on: ubuntu-latest
     environment:
       name: production
@@ -80,51 +36,46 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+
       - name: Production switch (deploy.json)
         id: gate
         run: |
           enabled=$(node -e "console.log(require('./deploy.json').production === true ? 'true' : 'false')")
           echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
           echo "Production enabled: $enabled"
+
       - name: Build (production)
         if: steps.gate.outputs.enabled == 'true'
         run: |
           node scripts/build.mjs --env=production
           node scripts/check.mjs dist
-      - name: Back up the current public_html (before publishing)
+
+      - name: Update the hostinger-deploy branch
         if: steps.gate.outputs.enabled == 'true'
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          REMOTE_DIR: ${{ vars.PRODUCTION_DIR || './' }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_SHA: ${{ inputs.ref || github.sha }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
-          mkdir -p backup
-          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "
-            set ftp:ssl-allow true; set ssl:verify-certificate no;
-            set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 8; set net:reconnect-interval-base 5; set net:timeout 40; set cmd:fail-exit true;
-            mirror --parallel=4 --exclude-glob preview/ --exclude-glob .ftp-deploy-sync-state.json '$REMOTE_DIR' backup/;
-            quit"
-          echo "Backed up $(find backup -type f | wc -l) files ($(du -sh backup | cut -f1))"
-          echo "Top level of the backup:"; ls -la backup
-          tar -czf public_html-backup.tar.gz -C backup .
-      - name: Store the backup (90 days)
-        if: steps.gate.outputs.enabled == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: public_html-backup-${{ github.run_id }}
-          path: public_html-backup.tar.gz
-          retention-days: 90
-      - name: Upload to Hostinger (public_html)
-        if: steps.gate.outputs.enabled == 'true'
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: |
-          command -v lftp >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null)
-          scripts/deploy-ftp.sh ./dist "${{ vars.PRODUCTION_DIR || './' }}"
+          set -e
+          git clone --depth 1 --branch hostinger-deploy \
+            "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" out
+          # Replace everything except .git with the new build
+          find out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a dist/. out/
+          rm -f out/build-info.json
+          cd out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          git commit -m "Deploy ${SOURCE_SHA}"
+          git push origin hostinger-deploy
+
       - name: Verify the public site is online
         if: steps.gate.outputs.enabled == 'true'
-        run: node scripts/smoke.mjs "https://gomezleon.com"
+        run: |
+          sleep 60   # give Hostinger's auto-deploy time to pull the branch
+          node scripts/smoke.mjs "https://gomezleon.com"

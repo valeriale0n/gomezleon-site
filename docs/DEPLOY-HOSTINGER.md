@@ -1,5 +1,12 @@
 # Despliegue en Hostinger
 
+> **Estado (10 dic 2026) — reemplaza lo de abajo:** el plan Premium anterior venció y gomezleon.com se movió al plan Premium activo (vence 2027-11-22).
+> - Ya no hay FTP ni staging: `preview.gomezleon.com` se eliminó con el plan viejo.
+> - Cada push a `main` compila el sitio y actualiza la rama `hostinger-deploy` (workflow *Deploy*). Hostinger (hPanel → Advanced → GIT) tiene auto-deploy sobre esa rama y la copia a `public_html`.
+> - No edites `hostinger-deploy` a mano: el workflow la sobrescribe.
+> - Volver atrás: ejecuta *Deploy* a mano con el SHA o tag anterior en `ref`.
+> - Los secretos `FTP_*` y las variables `STAGING_*` / `PRODUCTION_DIR` ya no se usan.
+
 > **Estado (30 nov 2026):** staging en `https://preview.gomezleon.com` y producción en `https://gomezleon.com`, ambos automáticos al integrar en `main`.
 > - El interruptor del dominio público es `deploy.json` (`"production": true`). Websi lo cambia solo con la aprobación de Valeria en el chat. La variable `PRODUCTION_ENABLED` ya no se usa.
 > - Antes de cada publicación en producción, el workflow descarga una copia de `public_html` (sin `preview/`) y la guarda 90 días como artefacto `public_html-backup-<run>` en GitHub Actions. Incluye `wp-config.php`: el repositorio debe seguir siendo privado.
