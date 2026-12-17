@@ -130,5 +130,45 @@
   "ss-restaurant": {
     "w": 1537,
     "h": 1023
+  },
+  "courtyard-arrival": {
+    "w": 4000,
+    "h": 2667
+  },
+  "courtyard-lobby": {
+    "w": 4000,
+    "h": 2667
+  },
+  "courtyard-checkin-portrait": {
+    "w": 2134,
+    "h": 2667
+  },
+  "courtyard-open-lounge": {
+    "w": 4000,
+    "h": 2667
+  },
+  "courtyard-lobby-lounge": {
+    "w": 4000,
+    "h": 2667
+  },
+  "courtyard-kids-club": {
+    "w": 4000,
+    "h": 2667
+  },
+  "courtyard-kids-club-portrait": {
+    "w": 2134,
+    "h": 2667
+  },
+  "courtyard-kids-garden": {
+    "w": 4000,
+    "h": 2667
+  },
+  "courtyard-king-room": {
+    "w": 4000,
+    "h": 2667
+  },
+  "courtyard-king-room-portrait": {
+    "w": 2134,
+    "h": 2667
   }
 }

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-17 — v1.3.0 (Review: Courtyard by Marriott Aruba, fotografía nueva)
+
+- Ficha de Courtyard by Marriott Aruba con fotografía profesional nueva (carpeta de Drive de Valeria): llegada, lobby y The Market, front desk, lounge cubierto, zona de estar del lobby, kids club interior y jardín, y habitación king. Galería de 9 imágenes, con la pareja antes/después.
+- Se retiran de la ficha y de las páginas las láminas con texto incrustado y marca Gomez Leon (`courtyard-entrance`, `courtyard-guest-room`, `courtyard-highlights`). Sus archivos se conservan para las redirecciones de URLs antiguas de WordPress.
+- Recortes verticales 4:5 nuevos: front desk en Home, kids club en Hospitality y habitación king en Services.
+- Portada del proyecto: lobby (`coverPosition` 78% 50%). También es la imagen para redes (Open Graph).
+- `scripts/optimize_images.py` admite `--only slug-a,slug-b` para generar solo imágenes nuevas sin tener todos los originales.
+- Pendiente de Valeria: crédito de fotografía, imagen "antes" (aún con texto incrustado) y alcance de habitaciones y llegada.
+
 ## 2026-11-30 — v1.2.0 Publicación en gomezleon.com
 
 - Valeria aprobó publicar en el dominio público. Interruptor en `deploy.json`.

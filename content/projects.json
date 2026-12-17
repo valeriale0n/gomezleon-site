@@ -13,7 +13,8 @@
       "role": "Senior Project Architect, Interior Design Coordination",
       "client": "OYDECA for CVK Holding Aruba N.V.",
       "scope": "256-key resort conversion",
-      "cover": "courtyard-entrance",
+      "cover": "courtyard-lobby",
+      "coverPosition": "78% 50%",
       "body": [
         "The project took an operating resort through a complete brand conversion. The lobby, restaurant, kids club and meeting rooms were redesigned from concept through Marriott brand-standard documentation.",
         "Because the property stayed open, the work was organized as a multi-phase renovation, coordinated with local and international vendors and consultants so that guests and operations were protected at every stage."
@@ -26,22 +27,15 @@
         "Local and international vendor and consultant coordination"
       ],
       "gallery": [
-        {
-          "image": "courtyard-entrance",
-          "caption": "Arrival — the new entrance"
-        },
-        {
-          "image": "courtyard-before",
-          "caption": "Where it started — the existing resort"
-        },
-        {
-          "image": "courtyard-guest-room",
-          "caption": "Guest room"
-        },
-        {
-          "image": "courtyard-highlights",
-          "caption": "Project highlights"
-        }
+        { "image": "courtyard-arrival", "caption": "Arrival — the entry drive", "span": 2 },
+        { "image": "courtyard-before", "caption": "Where it started — the existing resort" },
+        { "image": "courtyard-checkin-portrait", "caption": "After — the new front desk" },
+        { "image": "courtyard-lobby", "caption": "Lobby — front desk and The Market", "span": 2 },
+        { "image": "courtyard-open-lounge", "caption": "Covered lounge" },
+        { "image": "courtyard-lobby-lounge", "caption": "Lobby seating" },
+        { "image": "courtyard-kids-club", "caption": "Kids club", "span": 2 },
+        { "image": "courtyard-kids-garden", "caption": "Kids club garden" },
+        { "image": "courtyard-king-room", "caption": "King guest room" }
       ],
       "attribution": "Prior professional experience of Valeria Leon as Senior Project Architect, before founding Gomez Leon Design & Build"
     },
