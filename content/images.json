@@ -87,6 +87,56 @@
       "alt": "Courtyard by Marriott Aruba project highlights",
       "legacy": "2026/07/6.webp"
     },
+    "courtyard-arrival": {
+      "source": "courtyard-aruba-2026-12/auacy-exterior-4710.jpg",
+      "widths": [800, 1600],
+      "alt": "White two-story resort building with pyramid roofs, palms and the Courtyard by Marriott sign at the entry drive"
+    },
+    "courtyard-lobby": {
+      "source": "courtyard-aruba-2026-12/auacy-lobby-4706.jpg",
+      "widths": [800, 1600],
+      "alt": "Lobby with a slatted wood ceiling, travertine floor, marble-clad front desks and a lit stone wall framing The Market"
+    },
+    "courtyard-checkin-portrait": {
+      "source": "courtyard-aruba-2026-12/auacy-checkin-4707-portrait.jpg",
+      "widths": [540, 1080],
+      "alt": "Marble and wood front desk under a slatted wood ceiling, opening onto a shaded pool terrace"
+    },
+    "courtyard-open-lounge": {
+      "source": "courtyard-aruba-2026-12/auacy-lobby-4732.jpg",
+      "widths": [800, 1600],
+      "alt": "Covered lounge with a linen sofa, round wood drum table, woven leather chairs and potted palms beside a slatted screen"
+    },
+    "courtyard-lobby-lounge": {
+      "source": "courtyard-aruba-2026-12/auacy-tradewinds-4709.jpg",
+      "widths": [800, 1600],
+      "alt": "Lobby seating with rope-back sofas on travertine, in front of a glazed boutique with patterned screens"
+    },
+    "courtyard-kids-club": {
+      "source": "courtyard-aruba-2026-12/auacy-kids-4677.jpg",
+      "widths": [800, 1600],
+      "alt": "Kids club with a sculptural wood tree and reading nook, wood-framed toy shelving in blue niches and a green feature wall"
+    },
+    "courtyard-kids-club-portrait": {
+      "source": "courtyard-aruba-2026-12/auacy-kids-4677-portrait.jpg",
+      "widths": [540, 1080],
+      "alt": "Kids club with a sculptural wood tree, a round reading nook and wood-framed toy shelving"
+    },
+    "courtyard-kids-garden": {
+      "source": "courtyard-aruba-2026-12/auacy-kids-4676.jpg",
+      "widths": [800, 1600],
+      "alt": "Outdoor kids play garden with a merry-go-round, picnic table, pergola and slatted wood fence under palms"
+    },
+    "courtyard-king-room": {
+      "source": "courtyard-aruba-2026-12/auacy-king-room-4682.jpg",
+      "widths": [800, 1600],
+      "alt": "King guest room with a pale wood headboard wall, platform bed, sofa by the window and a light wood-look tile floor"
+    },
+    "courtyard-king-room-portrait": {
+      "source": "courtyard-aruba-2026-12/auacy-king-room-4682-portrait.jpg",
+      "widths": [540, 1080],
+      "alt": "King guest room with a pale wood headboard wall, platform bed and a sofa by the window"
+    },
     "allegra-dining": {
       "source": "2026/07/4-2.webp",
       "widths": [540, 1080],
